@@ -1,0 +1,47 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bookingdb
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 100
+          batch_versioned_data: true
+        order_inserts: true
+        order_updates: true
+        format_sql: true
+  rabbitmq:
+    host: localhost
+    port: 5676
+    username: guest
+    password: guest
+  redis:
+    image: redis
+    ports: 6379
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  metrics:
+    enable:
+      all: true
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+scheduler:
+  ttl: 5
+  fixedRate: 5000
